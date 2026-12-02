@@ -1,0 +1,10 @@
+.git
+php/
+database/
+app/application/database_backup/
+*.bat
+*.ps1
+reset-password.php
+server-check.php
+
+NEON-RESET-ADMIN.bat

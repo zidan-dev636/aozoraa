@@ -1,0 +1,23 @@
+AOZORA SKY BLUE + DOODSTREAM - WINDOWS TANPA XAMPP
+
+1. Ekstrak ZIP aplikasi ke folder lokal yang dapat ditulis, misalnya C:\Aozora.
+2. Unduh PHP 8.3 x64 Non Thread Safe (ZIP) dari https://www.php.net/downloads.php?os=windows&version=8.3 . Ekstrak semua isi ZIP PHP ke folder php di aplikasi; pastikan php\php.exe dan php\ext ada. PHP tidak disertakan. Jika DLL runtime tidak tersedia, instal Microsoft Visual C++ Redistributable x64 resmi.
+3. Login bawaan admin / admin123 atau admin@admin.com / admin123. RESET-PASSWORD.bat opsional untuk lokal; ganti password sebelum publikasi.
+4. Klik START.bat. Jika pemeriksaan ekstensi/database lolos, PHP development server akan berjalan pada 127.0.0.1:8095. Biarkan terminal terbuka.
+5. Website http://127.0.0.1:8095/ ; admin http://127.0.0.1:8095/admin/auth/login .
+6. Untuk berhenti, tekan Ctrl+C pada terminal server. Jika port 8095 dipakai, hentikan aplikasi yang memakainya atau ubah $port di START-SERVER.ps1.
+7. Database SQLite sudah disertakan, tidak perlu import SQL/MySQL. Backup folder database (setelah server dihentikan) serta public/storage secara berkala. Jangan overwrite database saat update.
+8. DoodStream: upload video berizin ke akun Anda dan masukkan link embed di tab Videos pada admin. Internet tetap diperlukan untuk video eksternal.
+9. Log PHP ada di database/php-error.log. Source lama CodeIgniter 3 perlu uji kompatibilitas PHP 8.3. Runtime Windows, halaman browser, login dan playback aktual belum diuji di lingkungan pembuat ZIP.
+10. Hanya untuk pengembangan lokal. Jangan membuka port ke internet atau menggunakan PHP built-in server untuk produksi. Untuk hosting publik gunakan web server produksi dan konfigurasi keamanan yang sesuai.
+
+File SQL asli di app/application/database_backup hanya arsip; jangan import untuk versi portable.
+
+UPDATE IP, PORT DAN TEMA
+Jalankan START.bat tanpa memasukkan IP atau port. Default 127.0.0.1:8095.
+Contoh: http://127.0.0.1:8095/ dan /admin/auth/login.
+Mode cerah default; tombol Mode gelap/cerah pada navbar menyimpan pilihan
+per browser dan alamat website. Admin: menu aplikasi > Mode gelap/cerah.
+Jangan gunakan PHP development server untuk internet publik.
+
+Port dipilih otomatis. Gunakan alamat yang ditampilkan terminal.

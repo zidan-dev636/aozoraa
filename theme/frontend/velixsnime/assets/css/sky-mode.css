@@ -1,0 +1,31 @@
+/* Bright sky blue is the default; dark mode retains the cinematic palette. */
+.sky-mode-toggle {background:#fff;color:#075985;border:1px solid #7dd3fc;font-weight:600;white-space:nowrap;}
+.sky-mode-toggle:hover,.sky-mode-toggle:focus {background:#e0f2fe;color:#075985;}
+html[data-sky-theme=light] {color-scheme:light;}
+html[data-sky-theme=dark] {color-scheme:dark;}
+html[data-sky-theme=light] body {background:#eaf8ff!important;color:#16435c!important;}
+html[data-sky-theme=light] .navbar,html[data-sky-theme=light] .navbar.navbar-active {background:#7dd3fc!important;box-shadow:0 3px 12px #07598522;}
+html[data-sky-theme=light] .navbar .nav-link,html[data-sky-theme=light] .navbar-brand {color:#0c4a6e!important;}
+html[data-sky-theme=light] .navbar-toggler {background:#38bdf8;}
+html[data-sky-theme=light] a {color:#075985;}
+html[data-sky-theme=light] a:hover {color:#0369a1;}
+html[data-sky-theme=light] .card,html[data-sky-theme=light] .modal-content,html[data-sky-theme=light] .dropdown-menu,html[data-sky-theme=light] .list-group-item,html[data-sky-theme=light] .choices__inner,html[data-sky-theme=light] .choices__list--dropdown {background:#fff!important;color:#16435c!important;border-color:#bae6fd!important;}
+html[data-sky-theme=light] .bg-dark,html[data-sky-theme=light] .form-control,html[data-sky-theme=light] .form-select {background:#f0f9ff!important;color:#16435c!important;border-color:#7dd3fc!important;}
+html[data-sky-theme=light] .title-nimex,html[data-sky-theme=light] .title-animex,html[data-sky-theme=light] .text-light,html[data-sky-theme=light] .dropdown-item,html[data-sky-theme=light] .text-muted,html[data-sky-theme=light] .table {color:#16435c!important;}
+html[data-sky-theme=light] .hero .text-light,html[data-sky-theme=light] .hero h1,html[data-sky-theme=light] .hero p {color:#fff!important;text-shadow:0 1px 4px #082f49;}
+html[data-sky-theme=light] footer {background:#bae6fd!important;color:#16435c!important;}
+html[data-sky-theme=light] footer a {color:#075985!important;}
+html[data-sky-theme=light] .btn-primary,html[data-sky-theme=light] .btn-gradient-primary {background:#38bdf8!important;color:#082f49!important;}
+html[data-sky-theme=light] .btn-outline-primary {color:#075985;border-color:#38bdf8;}
+html[data-sky-theme=light] .btn-outline-primary:hover {color:#082f49;}
+html[data-sky-theme=light] .text-primary {color:#0369a1!important;}
+html[data-sky-theme=light] .pagination .page-link {background:#fff;color:#075985;border-color:#bae6fd;}
+html[data-sky-theme=light] .pagination .active .page-link {background:#38bdf8;color:#082f49;}
+html[data-sky-theme=light] .card__cover {background:#bae6fd;}
+
+/* Sky blue controls in both color modes. */
+:root { --button-sky:#38bdf8; --button-sky-hover:#7dd3fc; --button-sky-ink:#082f49; }
+.btn.btn-primary, .btn.btn-gradient-primary, .navbar-toggler, .scroll-top-btn, .pagination .active > .page-link, .pagination .page-item.active .page-link { background:var(--button-sky)!important; border-color:var(--button-sky)!important; color:var(--button-sky-ink)!important; }
+.btn.btn-primary:hover, .btn.btn-primary:focus, .btn.btn-primary:active, .btn.btn-gradient-primary:hover, .btn.btn-gradient-primary:focus, .btn.btn-gradient-primary:active, .btn.btn-outline-primary:hover, .btn.btn-outline-primary:focus, .btn.btn-outline-primary:active, .btn.btn-outline-primary.active, .btn-check:checked + .btn-outline-primary, .navbar-toggler:hover, .scroll-top-btn:hover { background:var(--button-sky-hover)!important; border-color:var(--button-sky-hover)!important; color:var(--button-sky-ink)!important; }
+.btn.btn-outline-primary { border-color:var(--button-sky)!important; }
+.btn.btn-primary:focus-visible, .btn.btn-gradient-primary:focus-visible, .btn.btn-outline-primary:focus-visible { outline:2px solid #38bdf8; outline-offset:3px; }

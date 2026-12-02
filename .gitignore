@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.vercel/
+dist/
+php/*
+!php/README.txt
+database/sessions/
+database/*.sqlite*
+database/*.log
+
+app/application/database_backup/
+
+# Local database bootstrap and password documentation
+database/neon-*.sql
+README-CINEMA.md
+README-VERCEL-PC.md

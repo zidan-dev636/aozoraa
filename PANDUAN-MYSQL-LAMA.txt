@@ -1,0 +1,52 @@
+VELIXSNIME SKY BLUE + DOODSTREAM
+================================
+PHP CodeIgniter 3.1.11, Apache, MySQL/MariaDB (mysqli).
+Tidak memerlukan Node.js, npm atau composer untuk source bawaan.
+Framework lama: PHP 7.4 dapat dipakai untuk uji lokal terisolasi, tetapi sudah EOL.
+Untuk produksi gunakan PHP yang masih didukung setelah upgrade/tes kompatibilitas framework.
+
+LOCALHOST WINDOWS (XAMPP)
+1. Ekstrak ZIP ke C:\xampp\htdocs\velixsnime. Pastikan index.php langsung di folder tersebut.
+2. Jalankan Apache dan MySQL di XAMPP Control Panel. Aktifkan mysqli, mbstring, curl, openssl, fileinfo, gd jika diperlukan.
+3. Buka http://localhost/phpmyadmin, buat database velixsnime.
+4. Pilih database, Import app/application/database_backup/velixsnime.sql.
+5. Edit config.php di root (bukan app/application/config/config.php):
+   $sk["DB_HOST"] = "localhost";
+   $sk["DB_USER"] = "root";
+   $sk["DB_PASS"] = "";
+   $sk["DB_NAME"] = "velixsnime";
+   Sesuaikan jika MySQL memiliki password.
+6. Buka http://localhost/velixsnime/ dan http://localhost/velixsnime/admin/auth/login.
+7. Jika 404 pada rute, pastikan mod_rewrite dan AllowOverride All aktif, restart Apache.
+
+ADMIN
+Email bawaan: admin@admin.com. Password asli tidak diketahui; database menyimpan hash bcrypt.
+Atur password baru dengan PHP CLI pada mesin lokal:
+  php -r "echo password_hash('GANTI_DENGAN_PASSWORD_KUAT_UNIK', PASSWORD_DEFAULT), PHP_EOL;"
+Jika php tidak dikenali, pakai C:\xampp\php\php.exe sebagai pengganti php.
+Salin hash hasilnya, lalu jalankan di tab SQL phpMyAdmin pada database yang benar:
+  UPDATE users SET password = 'TEMPEL_HASH_BCRYPT_DI_SINI' WHERE email = 'admin@admin.com';
+Ganti email/password bawaan sebelum publikasi, jangan gunakan password contoh.
+
+CPANEL
+1. Buat domain/subdomain dan cek document root pada menu Domains.
+2. Upload ZIP ke document root melalui File Manager, ekstrak. Pastikan .htaccess ikut terupload (Show Hidden Files).
+3. Buat database serta user MySQL melalui Database Wizard; berikan All Privileges untuk database tersebut.
+4. Import SQL via phpMyAdmin untuk instalasi baru saja. Jangan timpa database website lama.
+5. Edit config.php dengan nama database/user lengkap (termasuk prefix cPanel), password dan host MySQL dari provider.
+6. Pilih PHP yang kompatibel di MultiPHP Manager; aktifkan ekstensi yang diperlukan. Uji sebelum publikasi; CI 3.1.11 belum diverifikasi pada PHP modern.
+7. Aktifkan SSL/AutoSSL, buka https://subdomain-anda/admin/auth/login.
+8. Pastikan public/storage dan folder cache/logs dapat ditulis oleh PHP sesuai kebutuhan; jangan gunakan chmod 777.
+9. Backup database dan source; pastikan URL app/application/database_backup/velixsnime.sql dan config.php tidak dapat diakses publik (403/404). Jangan biarkan ZIP berada di document root.
+
+DOODSTREAM
+Upload video berizin pada akun DoodStream, salin embed URL atau iframe.
+Admin > Anime > pilih judul > video/episode > tab Videos > masukkan embed > simpan.
+Lihat README-DOODSTREAM.txt untuk rincian. API key tidak diperlukan untuk iframe.
+
+UPDATE WEBSITE LAMA
+Backup dahulu. Gunakan ZIP update tema (bila sebelumnya sudah memasang versi DoodStream), ekstrak ke root website.
+Jangan mengganti config.php maupun mengimpor SQL ulang. Refresh Ctrl+F5.
+
+BATAS PENGUJIAN
+Perubahan tema diperiksa sintaks PHP dan arsip; belum diuji pada browser dengan database aktif atau hosting nyata. Integrasi DoodStream sebelumnya dipertahankan.

@@ -1,0 +1,25 @@
+/* Sky blue admin theme; preserve light/dark mode */
+:root { --ct-primary: #0284c7; --bs-primary: #0284c7; }
+body .leftside-menu, body[data-leftbar-theme=dark] .leftside-menu { background: linear-gradient(180deg,#075985,#0c4a6e); }
+body .leftside-menu .side-nav-link, body .leftside-menu .side-nav-title, body .leftside-menu .side-nav-second-level a, body .leftside-menu .side-nav-third-level a { color: #e0f2fe; }
+body .leftside-menu .side-nav-link:hover, body .leftside-menu .mm-active > a { color: #fff; background-color: rgba(125,211,252,.18); }
+.navbar-custom { border-bottom: 3px solid #38bdf8; }
+.btn-primary { background-color: #38bdf8; border-color: #38bdf8; color: #082f49; }
+.btn-primary:hover, .btn-primary:focus { background-color: #7dd3fc; border-color: #7dd3fc; }
+.text-primary { color: #0284c7 !important; }
+.bg-primary { background-color: #0369a1 !important; }
+.form-control:focus, .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 .2rem rgba(56,189,248,.2); }
+.authentication-bg { background: linear-gradient(135deg,#e0f2fe,#7dd3fc,#0284c7) !important; }
+body.sky-admin-light {background:#eaf8ff!important;}
+body.sky-admin-light .leftside-menu {background:#7dd3fc!important;}
+body.sky-admin-light .leftside-menu .side-nav-link,body.sky-admin-light .leftside-menu .side-nav-title,body.sky-admin-light .leftside-menu .side-nav-second-level a,body.sky-admin-light .leftside-menu .side-nav-third-level a {color:#0c4a6e!important;}
+body.sky-admin-light .leftside-menu .side-nav-link:hover,body.sky-admin-light .leftside-menu .mm-active>a {background:#e0f2fe!important;}
+body.sky-admin-light .navbar-custom {background:#bae6fd!important;}
+body.sky-admin-light .card {border:1px solid #bae6fd;}
+
+/* Sky blue controls in both color modes. */
+:root { --button-sky:#38bdf8; --button-sky-hover:#7dd3fc; --button-sky-ink:#082f49; }
+.btn.btn-primary, .btn.btn-gradient-primary, .navbar-toggler, .scroll-top-btn, .pagination .active > .page-link, .pagination .page-item.active .page-link { background:var(--button-sky)!important; border-color:var(--button-sky)!important; color:var(--button-sky-ink)!important; }
+.btn.btn-primary:hover, .btn.btn-primary:focus, .btn.btn-primary:active, .btn.btn-gradient-primary:hover, .btn.btn-gradient-primary:focus, .btn.btn-gradient-primary:active, .btn.btn-outline-primary:hover, .btn.btn-outline-primary:focus, .btn.btn-outline-primary:active, .btn.btn-outline-primary.active, .btn-check:checked + .btn-outline-primary, .navbar-toggler:hover, .scroll-top-btn:hover { background:var(--button-sky-hover)!important; border-color:var(--button-sky-hover)!important; color:var(--button-sky-ink)!important; }
+.btn.btn-outline-primary { border-color:var(--button-sky)!important; }
+.btn.btn-primary:focus-visible, .btn.btn-gradient-primary:focus-visible, .btn.btn-outline-primary:focus-visible { outline:2px solid #38bdf8; outline-offset:3px; }

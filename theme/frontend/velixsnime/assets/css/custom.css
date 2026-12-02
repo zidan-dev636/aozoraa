@@ -1,0 +1,24 @@
+.navbar-toggler:focus {
+    text-decoration: none;
+    outline: 0;
+    box-shadow: 0 0 0 0rem;
+}
+
+.card__cover img {
+    object-fit: cover;
+    height: 240px;
+}
+/* Sky Blue theme */
+:root { --sky: #38bdf8; --sky-light: #bae6fd; --sky-deep: #075985; }
+body { background: #12334b; color: #e0f2fe; }
+.navbar, .navbar.navbar-active { background: #075985; }
+.navbar-dark .navbar-nav .nav-link { color: #e0f2fe; }
+.navbar-dark .navbar-nav .nav-link:hover { color: #fff; }
+a { color: #7dd3fc; }
+a:hover { color: #bae6fd; }
+.btn-primary, .btn-gradient-primary { background: #38bdf8 !important; border-color: #38bdf8 !important; color: #082f49 !important; }
+.btn-outline-primary { color: #7dd3fc; border-color: #38bdf8; }
+.btn-outline-primary:hover { background: #38bdf8; color: #082f49; }
+.card { border-color: rgba(125,211,252,.20); }
+.form-control:focus, .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 .2rem rgba(56,189,248,.22); }
+footer { background-color: #0c293e; }
