@@ -1,4 +1,4 @@
-<?php
+/*<?php
 
 // Debugging Vercel
 error_reporting(E_ALL);
@@ -67,4 +67,21 @@ try {
 
     http_response_code(500);
     exit('Internal Server Error');
-}
+}*/
+
+<?php
+
+http_response_code(200);
+header('Content-Type: text/plain');
+
+echo "PHP Runtime: OK\n";
+echo "PHP Version: " . PHP_VERSION . "\n";
+
+echo "PostgreSQL: " .
+    (extension_loaded('pgsql') ? 'OK' : 'MISSING') . "\n";
+
+echo "Database ENV: " .
+    (getenv('AOZORA_DATABASE_URL') ? 'OK' : 'MISSING') . "\n";
+
+echo "Main index.php: " .
+    (is_file(dirname(__DIR__) . '/index.php') ? 'OK' : 'MISSING') . "\n";
