@@ -8,3 +8,6 @@
 6. Ganti password sebelum membuka akses publik.
 
 Backend PHP memakai runtime komunitas vercel-php@0.7.4; deployment nyata belum diuji. Lihat README-VERCEL-PC.md untuk batasan dan pengujian.
+
+## Diagnostik tambahan
+Setelah redeploy, buka /healthz. JSON menunjukkan apakah file aplikasi, konfigurasi URL Neon, ekstensi pgsql, koneksi database dan tabel ci_sessions tersedia. Tidak menampilkan kredensial. Jika session_table_exists false, periksa database dan skema yang digunakan; jangan mengulang SQL inisialisasi pada database berisi data tanpa backup. Endpoint ini hanya menguji tabel sesi, bukan keseluruhan skema. Hapus blok diagnostik setelah investigasi jika tidak diperlukan. Deployment dan koneksi Neon nyata belum diuji.
