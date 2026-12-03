@@ -1,6 +1,6 @@
 .git
-php/
-database/
+/php/
+/database/
 app/application/database_backup/
 *.bat
 *.ps1
