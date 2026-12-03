@@ -269,8 +269,10 @@
                         <div class="d-flex justify-content-center mt-3">
                             <?php if ($row->status == 'segera') { ?>
                                 <button disabled class="btn btn-outline-danger mx-1 btn-sm"><i class="las la-play"></i> COMINGSOON</button>
+                            <?php } elseif (!empty($video)) { ?>
+                                <a href="<?= base_url($row->seo_slug . "/" . $video[0]->eps) ?>" class="btn btn-outline-danger mx-1 btn-sm"><i class="las la-play"></i> STREAMING</a>
                             <?php } else { ?>
-                                <a href="<?= base_url("$row->seo_slug/1") ?>" class="btn btn-outline-danger mx-1 btn-sm"><i class="las la-play"></i> STREAMING</a>
+                                <button disabled class="btn btn-outline-danger mx-1 btn-sm">VIDEO BELUM TERSEDIA</button>
                             <?php } ?>
                             <button data-bs-toggle="modal" data-bs-target="#modaltrailer" class="btn btn-outline-primary mx-1 btn-sm"><i class="las la-play-circle"></i> TRAILER</button>
                         </div>

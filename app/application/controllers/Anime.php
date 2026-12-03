@@ -77,7 +77,7 @@ class Anime extends CI_Controller
 		if ($anime->num_rows() == 1) {
 			$anime_row = $anime->row();
 			$eps = $this->uri->segment(2);
-			$video = $this->db->get_where('anime_video', ['id_anime' => $anime_row->id, 'eps' => $eps]);
+			$video = $this->db->get_where('anime_video', ['id_anime' => $anime_row->id, 'eps' => $eps, 'type' => 'series']);
 			if ($video->num_rows()) {
 				$list_eps = $this->db->query("SELECT * FROM anime_video WHERE id_anime=$anime_row->id AND type='series' ORDER BY eps ASC")->result();
 				$data = [
@@ -94,6 +94,11 @@ class Anime extends CI_Controller
 				hit_visit('anime_video', $data['video']->id);
 				frontEnd_view('episode', $data);
 			} else {
+                // Legacy links to episode 1 may refer to a movie or a series starting at another number.
+                if ($eps === '1') {
+                    redirect(base_url($anime_row->seo_slug), 'location', 302);
+                    return;
+                }
 				show_404();
 			}
 		} else {

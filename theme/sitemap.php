@@ -24,11 +24,11 @@ header('Content-type: application/xml; charset="ISO-8859-1"', true);
 		</url>
 	<?php endforeach ?>
 	<?php foreach ($anime_list as $al) :
-		$row = $this->db->get_where('anime_video', ['id_anime' => $al->id])->result();
+		$row = $this->db->get_where('anime_video', ['id_anime' => $al->id, 'type' => 'series'])->result();
 		foreach ($row as $row) {
 	?>
 			<url>
-				<loc><?= base_url("$al->seo_slug/$row->id") ?></loc>
+				<loc><?= base_url("$al->seo_slug/$row->eps") ?></loc>
 				<lastmod><?= date('c', strtotime($row->created_at)) ?></lastmod>
 				<changefreq>monthly</changefreq>
 				<priority>0.8</priority>
