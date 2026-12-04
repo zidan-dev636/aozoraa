@@ -70,7 +70,7 @@
 									</div>
 								</td>
 								<td>
-									<?= "eps $c->eps" ?>
+									<?= $c->type === 'movie' ? 'Movie' : "eps $c->eps" ?>
 								</td>
 								<td><?= $c->type ?></td>
 								<td><?= '<span class="badge bg-primary">' . $c->created_at . '</span>' ?></td>
@@ -78,7 +78,7 @@
 								<td class="table-action">
 									<button type="button" class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="uil-arrow-circle-down"></i></button>
 									<div class="dropdown-menu">
-										<a href="<?= base_url() ?>" target="_blank" class="dropdown-item"><i class="mdi mdi-eye"></i> View</a>
+										<a href="<?= base_url($row->seo_slug . ($c->type === 'movie' ? '' : '/' . $c->eps)) ?>" target="_blank" class="dropdown-item"><i class="mdi mdi-eye"></i> View</a>
 										<a href="<?= base_url("admin/anime/video/edit/$row->id/$c->id") ?>" class="dropdown-item"><i class="mdi mdi-square-edit-outline"></i> Edit</a>
 										<a href="<?= base_url("admin/anime/video/delete/$row->id/$c->id") ?>" class="delete-confirm dropdown-item"><i class="mdi mdi-delete"></i> Delete</a>
 									</div>

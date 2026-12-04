@@ -29,7 +29,7 @@ class Anime extends CI_Controller
 		$content_type = $this->db->get_where('anime_list', ['seo_slug' => $slug]);
 		if ($content_type->num_rows() == 1) {
 			$row = $content_type->row();
-			$video = $this->db->query("SELECT * FROM anime_video WHERE id_anime=$row->id AND type='movie' LIMIT 1");
+			$video = $this->db->query("SELECT * FROM anime_video WHERE id_anime=$row->id AND type='movie' ORDER BY id DESC LIMIT 1");
 			if ($video->num_rows() != 0) {
 				$this->movie($row, $video->row());
 			} else {
@@ -95,7 +95,7 @@ class Anime extends CI_Controller
 				frontEnd_view('episode', $data);
 			} else {
                 // Legacy links to episode 1 may refer to a movie or a series starting at another number.
-                if ($eps === '1') {
+                if ($eps === '1' || $this->db->get_where('anime_video', ['id_anime' => $anime_row->id, 'type' => 'movie'])->num_rows() > 0) {
                     redirect(base_url($anime_row->seo_slug), 'location', 302);
                     return;
                 }

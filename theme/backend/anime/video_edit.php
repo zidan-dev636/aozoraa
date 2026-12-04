@@ -116,13 +116,12 @@
 	function typeav() {
 		var ty = $("#av_type").val()
 		var tys = $("#series")
-		if (ty == 'series') {
-			tys.attr("style", "display:block")
-		} else {
-			tys.attr("style", "display:none")
-		}
+        var isSeries = ty === 'series';
+        tys.toggle(isSeries);
+        tys.find('input[name="series"]').prop('disabled', !isSeries).prop('required', isSeries).attr('min', 1).attr('step', 1);
 	}
 	$(document).ready(function() {
+        typeav();
 		var i = <?= count(explode('{{==}}', (string) $rws->video)) ?>;
 		var ii = <?= count(explode('{{==}}', (string) $rws->download)) ?>;
 		$('#add_videos').click(function() {

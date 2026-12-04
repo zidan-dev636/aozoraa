@@ -218,15 +218,15 @@
                                             <div class="card">
                                                 <div class="card__cover">
                                                     <img class="card-img img-animex" src="<?= _storage("thumbnails/$e->thumb") ?>" alt="<?= $e->type_title ?>">
-                                                    <a href="<?= ($eps->eps == 0) ? base_url("$e->seo_slug") : base_url("$e->seo_slug/$eps->eps") ?>" class="card__play">
+                                                    <a href="<?= ($eps->type === 'movie' || $eps->eps == 0) ? base_url("$e->seo_slug") : base_url("$e->seo_slug/$eps->eps") ?>" class="card__play">
                                                         <i class="las la-play"></i>
                                                     </a>
                                                     <span class="box-type"><?= $e->type_title ?></span>
-                                                    <?= ($eps->eps == 0) ? '' : '<span class="box-eps">Episode ' . $eps->eps . '</span>' ?>
+                                                    <?= ($eps->type === 'movie' || $eps->eps == 0) ? '' : '<span class="box-eps">Episode ' . $eps->eps . '</span>' ?>
                                                 </div>
                                             </div>
                                             <div class="text-center">
-                                                <a class="title-animex" href="<?= ($eps->eps == 0) ? base_url("$e->seo_slug") : base_url("$e->seo_slug/$eps->eps") ?>"><?= $e->title ?></a>
+                                                <a class="title-animex" href="<?= ($eps->type === 'movie' || $eps->eps == 0) ? base_url("$e->seo_slug") : base_url("$e->seo_slug/$eps->eps") ?>"><?= $e->title ?></a>
                                             </div>
                                         </div>
                                 <?php }

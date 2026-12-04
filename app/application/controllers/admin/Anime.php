@@ -27,7 +27,7 @@ class Anime extends CI_Controller
 			$title = $this->input->post('title');
 			$type = $this->input->post('type');
 			$description = $this->input->post('description');
-			$genre = $this->input->post('genre');
+			$genre = (array) $this->input->post('genre');
 			$status = $this->input->post('status');
 			$trailer = $this->input->post('trailer');
 			$temp = '';
@@ -83,7 +83,7 @@ class Anime extends CI_Controller
 			$title = $this->input->post('title');
 			$type = $this->input->post('type');
 			$description = $this->input->post('description');
-			$genre = $this->input->post('genre');
+			$genre = (array) $this->input->post('genre');
 			$status = $this->input->post('status');
 			$trailer = $this->input->post('trailer');
 			$seo_slug = $this->input->post('seo_slug');
@@ -189,12 +189,22 @@ class Anime extends CI_Controller
 				}
 			}
 			$downloads = $temp;
-			if ($type == 'series') {
-				$series = $this->input->post('series');
-			} else {
-				$series = '';
-			}
-			$this->db->insert('anime_video', [
+			if (!in_array($type, ['series', 'movie'], true)) {
+                $this->session->set_flashdata('error', 'Invalid video type.');
+                redirect(current_url());
+                return;
+            }
+            $series = 0; // Movie has no episode; PostgreSQL requires an integer.
+            if ($type === 'series') {
+                $episode = filter_var($this->input->post('series'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
+                if ($episode === false) {
+                    $this->session->set_flashdata('error', 'Episode must be a positive integer.');
+                    redirect(current_url());
+                    return;
+                }
+                $series = $episode;
+            }
+			$saved = $this->db->insert('anime_video', [
 				'id_anime' => $id_anime,
 				'type' => $type,
 				'eps' => $series,
@@ -202,6 +212,11 @@ class Anime extends CI_Controller
 				'download' => $downloads,
 				'created_at' => date("Y-m-d h:i:sa")
 			]);
+			if (!$saved) {
+                $this->session->set_flashdata('error', 'Video gagal disimpan. Periksa konfigurasi database.');
+                redirect(current_url());
+                return;
+            }
 			$this->db->update('anime_list', [
 				'updated_at' => date("Y-m-d h:i:sa")
 			], ['id' => $id_anime]);
@@ -269,19 +284,34 @@ class Anime extends CI_Controller
 				}
 			}
 			$downloads = $temp;
-			if ($type == 'series') {
-				$series = $this->input->post('series');
-			} else {
-				$series = '';
-			}
-			$this->db->update('anime_video', [
+			if (!in_array($type, ['series', 'movie'], true)) {
+                $this->session->set_flashdata('error', 'Invalid video type.');
+                redirect(current_url());
+                return;
+            }
+            $series = 0; // Movie has no episode; PostgreSQL requires an integer.
+            if ($type === 'series') {
+                $episode = filter_var($this->input->post('series'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
+                if ($episode === false) {
+                    $this->session->set_flashdata('error', 'Episode must be a positive integer.');
+                    redirect(current_url());
+                    return;
+                }
+                $series = $episode;
+            }
+			$saved = $this->db->update('anime_video', [
 				'id_anime' => $id_anime,
 				'type' => $type,
 				'eps' => $series,
 				'video' => $videos,
 				'download' => $downloads,
 				'created_at' => date("Y-m-d h:i:sa")
-			], ['id' => $id_video]);
+			], ['id' => $id_video, 'id_anime' => $id_anime]);
+            if (!$saved) {
+                $this->session->set_flashdata('error', 'Video gagal diperbarui. Periksa konfigurasi database.');
+                redirect(current_url());
+                return;
+            }
 			$this->session->set_flashdata('success', 'successfully update video in anime..');
 			redirect(base_url("admin/anime/video/$id"));
 		} else {
